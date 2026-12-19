@@ -15,6 +15,12 @@ describe('OrangeHRM Test Login - 10 Test Cases', ()=> {
    cy.get('button[type="submit"]').click();
   };
 
+  // Mengambil pesan validasi inline ("Required") milik satu kolom input
+  const fieldError = (name) =>
+   cy.get(`input[name="${name}"]`)
+     .closest('.oxd-input-group')
+     .find('.oxd-input-field-error-message');
+
   beforeEach(() => {
    cy.visit(URL);
    cy.url().should('include', '/auth/login');
@@ -39,18 +45,18 @@ describe('OrangeHRM Test Login - 10 Test Cases', ()=> {
 
   it('TC-004: Login Gagal - username dan Password kosong', ()=> {
    cy.get('button[type="submit"]').click();
-   cy.get('input[name="username"]').closest('.oxd-input-field').find('.oxd-input-field-error-message').should('contain', REQUIRED_MSG);
-   cy.get('input[name="password"]').closest('.oxd-input-field').find('.oxd-input-field-error-message').should('contain', REQUIRED_MSG);
+   fieldError('username').should('contain', REQUIRED_MSG);
+   fieldError('password').should('contain', REQUIRED_MSG);
   });
 
   it('TC-005: Login Gagal - Hanya mengisi Username (Password Kosong)', ()=> {
    login(VALID_USER, null);
-   cy.get('input[name="password"]').closest('.oxd-input-field').find('.oxd-input-field-error-message').should('contain', REQUIRED_MSG);
+   fieldError('password').should('contain', REQUIRED_MSG);
   });
 
   it('TC-006: Login Gagal - Hanya mengisi Password (Username Kosong)', ()=> {
    login(null, VALID_PASS);
-   cy.get('input[name="username"]').closest('.oxd-input-field').find('.oxd-input-field-error-message').should('contain', REQUIRED_MSG);
+   fieldError('username').should('contain', REQUIRED_MSG);
   });
 
   it('TC-007: Navigasi ke Halaman "Forgot your password?" Berhasil', ()=> {
@@ -61,7 +67,7 @@ describe('OrangeHRM Test Login - 10 Test Cases', ()=> {
 
   it('TC-008: Login Gagal - Input Spasi di kolom Username', ()=> {
    login(' ', VALID_PASS);
-   cy.get('.oxd-alert-content-text').should('be.visible').and('contain', INVALID_CREDS_MSG);
+   fieldError('username').should('contain', REQUIRED_MSG);
   });
 
   it('TC-009: Login Gagal - Input Karakter spesial di Username', ()=> {
