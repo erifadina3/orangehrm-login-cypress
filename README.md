@@ -52,8 +52,6 @@ $env:CYPRESS_REQRES_API_KEY="isi_key_kamu"; npm run test:api
 
 - Aplikasi demo bisa berubah atau lambat sewaktu-waktu, jadi test UI yang gagal belum tentu salah script.
 - Validasi login OrangeHRM menampilkan pesan "Required" di bawah kolom (bukan kotak error), dan test sudah disesuaikan dengan itu.
-- Dokumen QA pendamping (test plan, test case login, bug report) tersedia di portofolio:
-  https://erifadina3.github.io/portofolio/
 
 ## Rencana perbaikan
 
