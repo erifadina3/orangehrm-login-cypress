@@ -3,11 +3,17 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "cy:open": "cypress open",
+    "test": "cypress run",
+    "test:login": "cypress run --spec cypress/e2e/quiz3_LoginTestCase.cy.js",
+    "test:intercept": "cypress run --spec cypress/e2e/tugas16_intercept.cy.js",
+    "test:pom": "cypress run --spec cypress/e2e/tugas17_automationPOM.cy.js",
+    "test:api": "cypress run --spec cypress/e2e/tugas18_APIautomation.cy.js",
+    "test:final": "cypress run --spec cypress/e2e/project_akhir_orangehrm.cy.js"
   },
-  "author": "",
+  "author": "Nur Legia Erifadina",
   "license": "ISC",
-  "description": "",
+  "description": "Automation testing OrangeHRM (UI) dan Reqres (API) dengan Cypress",
   "dependencies": {
     "cypress": "^15.3.0"
   }
